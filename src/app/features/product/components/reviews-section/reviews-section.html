@@ -1,0 +1,54 @@
+<section class="py-16 border-t border-border">
+  <div class="flex items-baseline justify-between mb-10">
+    <h2 class="font-heading text-2xl sm:text-3xl font-bold">Customer Reviews</h2>
+    <span class="text-sm text-text-muted">{{ count() }} reviews</span>
+  </div>
+
+  <div class="grid lg:grid-cols-[280px_1fr] gap-12">
+    <!-- Summary -->
+    <div>
+      <div class="flex items-end gap-2">
+        <span class="text-5xl font-bold leading-none">{{ average() }}</span>
+        <span class="text-text-muted pb-1">/ 5</span>
+      </div>
+      <div class="mt-3 star-rating text-xl" [style.--rating]="average()"></div>
+      <p class="mt-2 text-sm text-text-muted">Based on {{ count() }} reviews</p>
+
+      <div class="mt-6 space-y-2">
+        @for (row of distribution(); track row.star) {
+          <div class="flex items-center gap-3 text-xs">
+            <span class="w-4 text-text-muted">{{ row.star }}</span>
+            <div class="flex-1 h-1.5 rounded-full bg-surface-2 overflow-hidden">
+              <div class="h-full bg-text/80" [style.width.%]="row.pct"></div>
+            </div>
+            <span class="w-8 text-right text-text-muted tabular-nums">{{ row.count }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Review list -->
+    <div class="space-y-8">
+      @for (review of reviews(); track $index) {
+        <article class="pb-8 border-b border-border last:border-b-0">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 rounded-full bg-surface-2 grid place-items-center text-sm font-semibold text-text/70"
+              >
+                {{ review.author.charAt(0) }}
+              </div>
+              <div>
+                <p class="text-sm font-semibold">{{ review.author }}</p>
+                <p class="text-xs text-text-muted">{{ review.date }}</p>
+              </div>
+            </div>
+            <span class="star-rating text-base" [style.--rating]="review.rating"></span>
+          </div>
+          <h4 class="mt-4 font-semibold">{{ review.title }}</h4>
+          <p class="mt-1 text-sm text-text/80 leading-relaxed">{{ review.body }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

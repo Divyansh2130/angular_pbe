@@ -1,0 +1,16 @@
+<div class="w-screen h-screen overflow-hidden flex flex-1 relative">
+  <img
+    src="/assets/images/image-3.png"
+    class="absolute top-0 left-0 w-full h-full pointer-events-none z-0 flex justify-center items-center object-center object-cover brightness-20"
+  />
+  <!-- <div class="absolute w-full h-full top-0 -z-10 pointer-events-none bg-primary/10"></div> -->
+
+  <div class="flex justify-center items-center w-full h-full">
+      <div class="flex w-full justify-center items-center z-10 max-w-frame mx-auto p-responsive-pad lg:max-w-4xl xl:max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-0 min-h-min w-full shadow-2xl md:rounded-r-2xl overflow-x-hidden">
+          <img src="/assets/images/image-3.png" class="max-md:hidden select-none pointer-events-none" />
+          <router-outlet class="bg-red-600 hidden" />
+        </div>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="flex justify-between gap-x-4 md:gap-x-5 gap-y-2 items-center flex-wrap">
+  <span class="text-lg md:text-xl xl:text-2xl font-bold capitalize">
+    {{ containerTitle() }}
+  </span>
+
+  <div class="text-sm xl:text-base text-text-muted">
+    @if (totalProducts() > 0) {
+      <span>
+        Showing
+        {{ (page() - 1) * pageSize() + 1 }}
+        -
+        {{ math.min(page() * pageSize(), totalProducts()) }}
+        of {{ totalProducts() }} products
+      </span>
+    } @else {
+      <span>No products found</span>
+    }
+
+    <span class="ml-3 max-md:hidden">
+      Sort by:
+      <select
+        class="border-0 rounded text-text font-semibold"
+        [value]="sortBy().value"
+        (change)="
+          onSortByChange()({
+            title: $any($event.target).selectedOptions[0].text,
+            value: $any($event.target).value,
+          })
+        "
+        id="products-sort-by-filter"
+      >
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === sortBy().value">
+            {{ option.title }}
+          </option>
+        }
+      </select>
+    </span>
+  </div>
+</div>

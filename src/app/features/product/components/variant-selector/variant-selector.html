@@ -1,0 +1,64 @@
+<div class="flex flex-col gap-6">
+  @for (group of groups(); track group.key) {
+    <div>
+      <div class="flex items-baseline justify-between mb-3">
+        <h3 class="text-sm font-semibold tracking-wide uppercase text-text-muted">
+          {{ group.label }}
+        </h3>
+        <span class="text-sm text-text/80">
+          @for (opt of group.options; track opt.value) {
+            @if (opt.selected) {
+              <span class="capitalize">{{ opt.value }}</span>
+            }
+          }
+        </span>
+      </div>
+
+      @if (group.isColor) {
+        <div class="flex flex-wrap gap-3">
+          @for (opt of group.options; track opt.value) {
+            <button
+              type="button"
+              (click)="select(group, opt)"
+              [disabled]="!opt.available"
+              [attr.aria-label]="opt.value"
+              [attr.aria-pressed]="opt.selected"
+              class="relative h-9 w-9 rounded-full transition disabled:opacity-30 disabled:cursor-not-allowed"
+              [class.ring-2]="opt.selected"
+              [class.ring-text]="opt.selected"
+              [class.ring-offset-2]="opt.selected"
+              [class.ring-offset-bg]="opt.selected"
+            >
+              <span
+                class="block h-full w-full rounded-full border border-text/10"
+                [style.background-color]="swatch(opt.value)"
+              ></span>
+              @if (!opt.available) {
+                <span class="absolute inset-0 m-auto h-px w-10 rotate-45 bg-text/40"></span>
+              }
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+          @for (opt of group.options; track opt.value) {
+            <button
+              type="button"
+              (click)="select(group, opt)"
+              [disabled]="!opt.available"
+              [attr.aria-pressed]="opt.selected"
+              class="min-h-11 px-4 rounded-lg border text-sm font-medium capitalize transition disabled:opacity-40 disabled:cursor-not-allowed disabled:line-through"
+              [class.border-text]="opt.selected"
+              [class.bg-text]="opt.selected"
+              [class.text-bg]="opt.selected"
+              [class.border-border]="!opt.selected"
+              [class.hover:border-text\/40]="!opt.selected"
+            >
+              {{ opt.value }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,60 @@
+<!-- xl:min-h-[max(800px,70dvh)] flex -->
+<app-hero-section class=""></app-hero-section>
+
+<div
+  class="max-w-frame mx-auto h-full w-full my-8 ssm:my-12 md:my-14 flex flex-col gap-y-8 md:gap-y-12 xl:gap-y-16 px-responsive-pad overflow-x-hidden"
+>
+  @let state = homeData$ | async;
+
+  @if (state) {
+    @if (state.loading) {
+      <loader-spinner styles="size-10" />
+    }
+
+    @if (state.error) {
+      <p class="text-red-500">{{ state.error }}</p>
+    }
+
+    @if (state.data) {
+      @if (state.data.newArrivals && state.data.newArrivals.length > 0) {
+        <home-products-section
+          [title]="'New Arrivals'"
+          [data]="state.data.newArrivals"
+          class="space-y-8 md:space-y-10"
+          link="/shop"
+          [queryParams]="{ tag: 'new-arrivals' }"
+          imageLoading="eager"
+        />
+
+        <span class="border-t-[1.5px] border-text/10"></span>
+      }
+
+      @if (state.data.topRated && state.data.topRated.length > 0) {
+        <home-products-section
+          [title]="'Top Rated'"
+          [data]="state.data.topRated"
+          class="space-y-8 md:space-y-10"
+          link="/shop"
+          [queryParams]="{ rating: 4, 'sort-by': 'rating' }"
+        />
+      }
+
+      @if (state.data.categories && state.data.categories.length > 0) {
+        <app-browse-by-category
+          [data]="state.data.categories"
+          class="space-y-6 ssm:space-y-8 md:space-y-10 xl:space-y-12 bg-surface-1 px-4 py-6 vsm:px-5 vsm:py-8 ssm:px-8 ssm:py-12 md:p-10 lg:p-12 xl:p-16 rounded-4xl"
+        />
+      }
+
+      @if (state.data.deals && state.data.deals.length > 0) {
+        <home-products-section
+          [title]="'Deals'"
+          [data]="state.data.deals"
+          class="space-y-8 md:space-y-10"
+          link="/shop"
+          [queryParams]="{ tag: 'deals' }"
+        />
+      }
+    }
+  }
+</div>

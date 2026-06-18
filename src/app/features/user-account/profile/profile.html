@@ -1,0 +1,64 @@
+<section class="mt-6 md:mt-8 rounded-2xl border border-border bg-bg px-6 md:px-10 py-6 md:py-8">
+  @let state = profileData$ | async;
+
+  @if (state?.loading) {
+    <div class="py-24">
+      <loader-spinner size="lg" />
+    </div>
+  } @else if (state?.error) {
+    <div class="py-24 text-center">
+      <p class="text-sm md:text-base font-semibold text-danger-text">
+        {{ state?.error || 'Unable to load profile. Please try again.' }}
+      </p>
+    </div>
+  } @else if (state?.data; as user) {
+    <!-- Personal Details -->
+    <div>
+      <header class="flex md:items-center justify-between gap-4 pb-5 border-b border-border md:flex-row flex-col">
+        <h2 class="text-xl md:text-2xl font-bold">Personal Details</h2>
+        <span
+          class="w-fit text-[10px] md:text-xs font-semibold tracking-[0.2em] uppercase bg-surface-2 text-secondary-text rounded-full px-3 py-1.5 whitespace-nowrap"
+        >
+          Member since {{ user.createdAt | date: 'yyyy' }}
+        </span>
+      </header>
+
+      <dl class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <div>
+          <dt class="text-xs font-semibold tracking-[0.2em] uppercase text-secondary-text">
+            First Name
+          </dt>
+          <dd class="mt-1.5 text-base font-medium">{{ user.firstName }}</dd>
+        </div>
+
+        <div>
+          <dt class="text-xs font-semibold tracking-[0.2em] uppercase text-secondary-text">
+            Last Name
+          </dt>
+          <dd class="mt-1.5 text-base font-medium">{{ user.lastName }}</dd>
+        </div>
+
+        <div class="sm:col-span-2">
+          <dt class="text-xs font-semibold tracking-[0.2em] uppercase text-secondary-text">
+            Email Address
+          </dt>
+          <dd class="mt-1.5 text-base font-medium break-all">{{ user.email }}</dd>
+        </div>
+
+        <div>
+          <dt class="text-xs font-semibold tracking-[0.2em] uppercase text-secondary-text">Role</dt>
+          <dd class="mt-1.5 text-base font-medium capitalize">{{ user.role }}</dd>
+        </div>
+
+        <div>
+          <dt class="text-xs font-semibold tracking-[0.2em] uppercase text-secondary-text">
+            Account Created
+          </dt>
+          <dd class="mt-1.5 text-base font-medium">
+            {{ user.createdAt | date: 'MMM d, y' }}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  }
+</section>

@@ -1,0 +1,82 @@
+<div
+  class="bg-bg h-full max-md:max-w-md w-full col-span-2 p-4 vsm:p-6 md:p-8 xl:p-12 flex flex-col gap-6 md:gap-8 max-md:rounded-2xl"
+>
+  <div class="space-y-6">
+    <img src="/assets/SHOP.CO.svg" class="w-28 md:w-32 xl:w-38" />
+    <p class="tracking-wide font-semibold text-[clamp(18px,2dvw,22px)]">Login To SHOP.CO</p>
+  </div>
+
+  <form
+    [formGroup]="loginForm"
+    (ngSubmit)="handleLoginSubmit()"
+    class="flex flex-col flex-1 justify-center w-full gap-8 md:gap-10 tracking-wide text-sm sm:text-base"
+  >
+    <div class="flex flex-col w-full gap-6">
+      <input
+        required
+        type="email"
+        class="w-full py-1 border-b-[1.5px] outline-none transition-colors disabled:text-text/60"
+        placeholder="Email"
+        id="login-email"
+        name="email"
+        autocomplete="email"
+        formControlName="email"
+        [class.text-danger]="isEmailInvalid()"
+        [class.border-danger/70]="isEmailInvalid()"
+        [class.border-text/15]="!isEmailInvalid()"
+        [class.focus:border-text/25]="!isEmailInvalid()"
+      />
+      <input
+        required
+        type="password"
+        class="w-full py-1 border-b-[1.5px] outline-none transition-colors disabled:text-text/60"
+        placeholder="Password"
+        id="login-password"
+        name="password"
+        formControlName="password"
+        [class.text-danger]="isPasswordInvalid()"
+        [class.border-danger/70]="isPasswordInvalid()"
+        [class.border-text/15]="!isPasswordInvalid()"
+        [class.focus:border-text/25]="!isPasswordInvalid()"
+      />
+
+      @if (formMessage().message && formMessage().type) {
+        <span
+          [class.text-danger-text]="formMessage().type === 'error'"
+          [class.text-warning-text]="formMessage().type === 'warning'"
+          [class.text-success-text]="formMessage().type === 'success'"
+          class="font-semibold text-sm text-right"
+          >{{ formMessage().message }}</span
+        >
+      }
+    </div>
+
+    <div class="flex flex-col w-full gap-4 ssm:px-[clamp(4px,2.5dvw,16px)]">
+      <button
+        type="submit"
+        class="btn-filled--primary disabled:bg-primary/80"
+        [disabled]="formSubmissionInProgress()"
+      >
+        @if (formSubmissionInProgress()) {
+          <loader-spinner size="sm" />
+        } @else {
+          Login
+        }
+      </button>
+      <a
+        routerLink="/a/signup"
+        type="button"
+        class="btn-outline--primary hover:text-text hover:bg-primary/5"
+      >
+        Sign up now
+      </a>
+      <div class="flex justify-end">
+        <a
+          routerLink="/a/fotgot-password"
+          class="text-sm font-semibold tracking-wider hover:underline"
+          >Forgot password?</a
+        >
+      </div>
+    </div>
+  </form>
+</div>

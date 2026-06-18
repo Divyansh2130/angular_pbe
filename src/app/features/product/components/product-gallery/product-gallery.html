@@ -1,0 +1,63 @@
+<!-- Desktop: vertical stacked gallery -->
+<div class="hidden lg:flex flex-col gap-4">
+  @for (img of safeImages(); track $index) {
+    <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-surface-2">
+      @if (img.url) {
+        <img
+          [src]="img.url"
+          [alt]="img.alt ?? title()"
+          loading="lazy"
+          class="w-full h-full object-cover object-center"
+        />
+      }
+    </div>
+  }
+</div>
+
+<!-- Mobile: edge-to-edge carousel -->
+<div class="lg:hidden -mx-responsive-pad relative">
+  <div
+    #track
+    (scroll)="onScroll()"
+    class="flex w-full overflow-x-auto snap-x snap-mandatory scroll-container-touch hide-scrollbar"
+  >
+    @for (img of safeImages(); track $index) {
+      <div class="shrink-0 w-full snap-center">
+        <div class="w-full aspect-square bg-surface-2">
+          @if (img.url) {
+            <img
+              [src]="img.url"
+              [alt]="img.alt ?? title()"
+              class="w-full h-full object-cover object-center"
+            />
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (safeImages().length > 1) {
+    <!-- Counter pill -->
+    <div
+      class="absolute bottom-4 right-6 px-3 py-1 rounded-full bg-text/70 text-bg text-xs font-medium tabular-nums"
+    >
+      {{ activeIndex() + 1 }} / {{ safeImages().length }}
+    </div>
+
+    <!-- Dots -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+      @for (img of safeImages(); track $index) {
+        <button
+          type="button"
+          (click)="goTo($index)"
+          [attr.aria-label]="'Go to image ' + ($index + 1)"
+          class="h-1.5 rounded-full transition-all"
+          [class.w-5]="activeIndex() === $index"
+          [class.bg-text]="activeIndex() === $index"
+          [class.w-1.5]="activeIndex() !== $index"
+          [class.bg-text\/30]="activeIndex() !== $index"
+        ></button>
+      }
+    </div>
+  }
+</div>

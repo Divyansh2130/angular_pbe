@@ -1,0 +1,217 @@
+<!-- class="border border-border py-5 px-6 sticky top-25 self-start hidden md:flex flex-col gap-y-4
+tracking-wide rounded-2xl shadow overflow-x-hidden" -->
+<aside
+  class="sticky top-25 w-full md:w-56 lg:w-60 xl:w-66 hidden md:flex flex-col gap-y-3 p-5 rounded-3xl bg-bg/70 backdrop-blur-lg border border-bg/20 shadow-lg"
+>
+  <div class="flex justify-between items-center gap-x-4">
+    <h3 class="filter__title">Filters</h3>
+    <svg xmlns="http://www.w3.org/2000/svg" class="size-6 text-text-muted" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M5 12V4m14 16v-3M5 20v-4m14-3V4m-7 3V4m0 16v-9" />
+        <circle cx="5" cy="14" r="2" />
+        <circle cx="12" cy="9" r="2" />
+        <circle cx="19" cy="15" r="2" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="h-px bg-border"></div>
+
+  @for (filter of filters() | sortObject: 'order' : true; track filter.key; let i = $index) {
+    <div class="flex flex-col gap-y-1">
+      <!-- HEADER -->
+      <button (click)="toggleSection(filter.key)" class="flex justify-between items-center">
+        <h3 class="filter__title text-lg!">
+          {{ filter.label }}
+          @if (filter.type === 'select' || filter.type === 'multi-select') {
+            <span class="ml-1 text-sm">({{ filter.options.length }})</span>
+          }
+        </h3>
+
+        <button
+          class="transition-transform duration-300"
+          [class.rotate-180]="!sectionState[filter.key]()"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="size-4"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+      </button>
+
+      <!-- BODY -->
+      <div
+        class="transition-all duration-300 overflow-hidden"
+        [class.max-h-0]="!sectionState[filter.key]()"
+        [class.max-h-96]="sectionState[filter.key]()"
+        [class.opacity-0]="!sectionState[filter.key]()"
+        [class.opacity-100]="sectionState[filter.key]()"
+      >
+        <!-- RANGE -->
+        @if (filter.type === 'range') {
+          <div class="relative mt-4">
+            <!-- Track -->
+            <div class="relative h-1 bg-gray-200 rounded">
+              <!-- Active Range -->
+              <div
+                class="absolute h-1 bg-primary rounded"
+                [style.left.%]="
+                  (((selectedFilters[filter.key + '-min'] ?? filter.value.min) - filter.value.min) /
+                    (filter.value.max - filter.value.min)) *
+                  100
+                "
+                [style.width.%]="
+                  (((selectedFilters[filter.key + '-max'] ?? filter.value.max) -
+                    (selectedFilters[filter.key + '-min'] ?? filter.value.min)) /
+                    (filter.value.max - filter.value.min)) *
+                  100
+                "
+              ></div>
+            </div>
+
+            <!-- Inputs -->
+            <input
+              type="range"
+              [min]="filter.value.min"
+              [max]="filter.value.max"
+              [value]="selectedFilters[filter.key + '-min'] ?? filter.value.min"
+              (input)="setRange(filter.key, 'min', $any($event.target).value, filter.key, $event)"
+              class="absolute w-full appearance-none bg-transparent z-20"
+            />
+
+            <input
+              type="range"
+              [min]="filter.value.min"
+              [max]="filter.value.max"
+              [value]="selectedFilters[filter.key + '-max'] ?? filter.value.max"
+              (input)="setRange(filter.key, 'max', $any($event.target).value, filter.key, $event)"
+              class="absolute w-full appearance-none bg-transparent z-10"
+            />
+          </div>
+
+          <div class="flex justify-between text-sm mt-2">
+            @if (filter.label.toLowerCase() === 'price') {
+              <span>{{
+                getFormattedPrice(selectedFilters[filter.key + '-min'] ?? filter.value.min)
+              }}</span>
+              <span>{{
+                getFormattedPrice(selectedFilters[filter.key + '-max'] ?? filter.value.max)
+              }}</span>
+            } @else {
+              <span>{{ selectedFilters[filter.key + '-min'] || filter.value.min }}</span>
+              <span>{{ selectedFilters[filter.key + '-max'] || filter.value.max }}</span>
+            }
+          </div>
+        }
+
+        <!-- MULTI SELECT -->
+        <!-- @if (filter.type === 'multi-select') {
+          <div class="flex flex-wrap gap-2">
+            @for (opt of filter.options; track opt.value) {
+              <button
+                (click)="toggleMultiSelect(filter.key, opt.value)"
+                class="px-3 py-1 rounded-full text-sm transition-all border"
+                [class.bg-black]="selectedFilters[filter.key]?.includes(opt.value)"
+                [class.text-white]="selectedFilters[filter.key]?.includes(opt.value)"
+                [class.bg-gray-100]="!selectedFilters[filter.key]?.includes(opt.value)"
+                [class.hover:bg-gray-200]="!selectedFilters[filter.key]?.includes(opt.value)"
+              >
+                {{ opt.label }}
+              </button>
+            }
+          </div>
+        } -->
+
+        @if (filter.type === 'multi-select') {
+          <!-- SEARCH (only if many options) -->
+          @if (filter.options.length > minimumOptionsToShowSearch) {
+            <input
+              type="text"
+              placeholder="Search..."
+              class="w-full py-1 border-b border-text/40 focus:border-text/60 text-sm mb-2 outline-none"
+              (input)="searchState[filter.key].set($any($event.target).value)"
+            />
+          }
+
+          <!-- OPTIONS -->
+          <div class="flex flex-col gap-2 overflow-y-auto pr-1 max-h-48 hide-scrollbar">
+            @if (getFilteredOptions(filter).length === 0) {
+              <p class="text-sm text-text/60 px-2">No results found</p>
+            } @else {
+              @for (opt of getFilteredOptions(filter); track opt.value) {
+                <label
+                  class="flex items-center gap-2 text-sm cursor-pointer hover:bg-text/4 px-2 py-1 rounded-md transition"
+                >
+                  <input
+                    type="checkbox"
+                    [checked]="selectedFilters[filter.key]?.includes(opt.value)"
+                    (change)="toggleMultiSelect(filter.key, opt.value)"
+                    class="accent-accent-foreground border-text/60"
+                  />
+
+                  <span class="flex-1">
+                    {{ opt.label }}
+                  </span>
+
+                  @if (opt.count !== undefined) {
+                    <span class="text-xs text-gray-400">
+                      {{ opt.count }}
+                    </span>
+                  }
+                </label>
+              }
+            }
+          </div>
+        }
+
+        <!-- SELECT -->
+        @if (filter.type === 'select') {
+          <div class="space-y-2">
+            @for (opt of filter.options; track opt.value) {
+              <label class="flex items-center gap-2">
+                <input
+                  type="radio"
+                  class="accent-accent-foreground"
+                  name="{{ filter.key }}"
+                  (change)="setSingleSelect(filter.key, opt.value)"
+                />
+                {{ opt.label }} ({{ opt.count }})
+              </label>
+            }
+          </div>
+        }
+
+        <!-- BOOLEAN -->
+        @if (filter.type === 'boolean') {
+          <label class="flex items-center gap-2">
+            <input
+              class="accent-accent-foreground"
+              type="checkbox"
+              (change)="setSingleSelect(filter.key, $event.target.checked)"
+            />
+            {{ filter.label }}
+          </label>
+        }
+      </div>
+    </div>
+
+    @if (i < filters().length - 1) {
+      <div class="h-px bg-border"></div>
+    }
+  }
+
+  <button
+    class="w-full bg-primary hover:bg-primary/90 disabled:bg-primary/80 transition-colors text-white py-2 rounded-full"
+    (click)="handleFilterBtnClick()"
+    [class.pointer-events-none]="disableFilters()"
+    [disabled]="disableFilters()"
+  >
+    Apply Filters
+  </button>
+</aside>

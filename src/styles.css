@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@source inline("{ssm:,lg:,}col-span-{1,2,3,4}");
+@source inline("text-text");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light Theme */
+  --color-bg: #ffffff; /* #F9FAFB */
+  --color-surface-1: #F0F0F0;
+  --color-surface-2: #F0EEED; /* Card background color */
+  --color-surface: #F2F0F1;
+  --color-text: #020817;
+  --color-secondary-text: #00000099;
+  --color-text-muted: #64748b;
+  --color-border: #0001; /* #0000001a */
+  --color-primary: #000000;
+  --color-primary-hover: #1D4ED8;
+  --color-accent: #f1f5f9;
+  --color-accent-forground: #0f172a;
+  --color-accent-foreground: #0f172a;
+  --color-discount-badge: #DC3545;
+
+  --color-danger: #EF4444;         /* main */
+  --color-danger-hover: #DC2626;   /* darker */
+  --color-danger-bg: #FEF2F2;      /* soft background */
+  --color-danger-border: #FCA5A5;  /* subtle border */
+  --color-danger-text: #991B1B;    /* readable text */
+
+  --color-success: #16A34A;         /* main */
+  --color-success-hover: #15803D;   /* darker */
+  --color-success-bg: #F0FDF4;      /* soft background */
+  --color-success-border: #86EFAC;  /* subtle border */
+  --color-success-text: #166534;    /* readable text */
+
+  --color-warning: #F59E0B;         /* main amber */
+  --color-warning-hover: #D97706;   /* darker hover */
+  --color-warning-bg: #FFFBEB;      /* soft background */
+  --color-warning-border: #FCD34D;  /* subtle border */
+  --color-warning-text: #92400E;    /* readable text */
+
+  /* Font family */
+  --font-body: "Satoshi", sans-serif;
+  --font-heading: "IntegralCF", sans-serif;
+
+  --breakpoint-ssm: 576px;
+  --breakpoint-vsm: 400px;
+
+  --spacing-frame: 1440px;
+  --spacing-responsive-pad: clamp(4px,4.5dvw,56px)
+}
+
+@layer base {
+  body {
+    @apply text-text bg-bg w-full h-full overflow-x-hidden overflow-y-auto
+  }
+}
+
+@layer theme {
+  :root, :host {
+    @variant dark {
+      --color-bg: #0F172A;
+      --color-surface: #1E293B;
+      --color-text: #F9FAFB;
+      --color-secondary-text: #94A3B8;
+      --color-border: #334155;
+      --color-primary: #3B82F6;
+      --color-primary-hover: #2563EB;
+      --color-accent: #FBBF24;
+      --color-danger: #EF4444;
+      --color-success: #22C55E;
+    }
+  }
+}
+
+@layer components {
+  .card {
+  }
+
+  .nav-option {
+    @apply px-3 py-2 hover:bg-accent/70 hover:text-accent-forground rounded-md transition-colors
+  }
+
+  .nav-elements-gap {
+    @apply gap-x-6 max-xl:gap-x-4 max-md:gap-x-3 max-ssm:gap-x-2
+  }
+
+  .active-nav-link {
+    @apply bg-accent text-accent-forground
+  }
+
+  .active-nav-link_mobile {
+    @apply text-text!
+  }
+
+  .btn-filled--primary{
+    @apply text-sm sm:text-base bg-primary text-bg hover:bg-primary/80 transition-all text-center selection:bg-bg selection:text-primary rounded-full px-10 py-3 md:px-14 md:py-4 max-vsm:w-full font-medium tracking-wide active:scale-95
+  }
+
+  .section-title {
+    @apply text-[clamp(32px,4dvw,42px)] leading-[clamp(32px,4dvw,42px)] font-bold selection:bg-text selection:text-surface tracking-wider
+  }
+
+  .btn-outline--primary {
+    @apply text-sm sm:text-base border-[1.5px] border-text/10 hover:bg-primary hover:text-bg transition-all text-center rounded-full px-10 py-3 md:px-14 md:py-4 max-vsm:w-full font-medium tracking-wide active:scale-95
+  }
+
+  .loader {
+    border-radius: 50%;
+    animation: rotation 1s linear infinite;
+  }
+
+  .filter__title {
+    @apply text-xl font-bold inline-block
+  }
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+.star-rating::after {
+  content: "★★★★★";
+  /* Formula: (Rating / Total Stars) * 100% */
+  --rating-percent: calc(var(--rating) / 5 * 100%);
+  background: linear-gradient(
+    90deg,
+    gold var(--rating-percent),
+    lightgrey var(--rating-percent)
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text; /* For Safari/Chrome */
+  white-space: nowrap;
+}
+
+/*
+ * Font families
+ */
+body {
+  font-family: 'Satoshi', sans-serif;
+}
+
+h1, h2 {
+  font-family: "IntegralCF", sans-serif, Arial, sans-serif;
+}
+
+/* Satoshi - Body Font */
+@font-face {
+  font-family: 'Satoshi';
+  src:
+    url('/assets/fonts/Satoshi/Satoshi-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* @font-face {
+  font-family: 'Satoshi';
+  src: url('/public/assets/fonts/Satoshi/Satoshi-Bold.woff2') format('woff2'),
+       url('/public/assets/fonts/Satoshi/Satoshi-Bold.woff') format('woff'),
+       url('/public/assets/fonts/Satoshi/Satoshi-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+} */
+
+/* Integral CF - Heading Font */
+/* @font-face {
+  font-family: 'IntegralCF';
+  src: url('/assets/fonts/Integral-CF/IntegralCF-Regular.ttf') format('truetype');
+  font-style: normal;
+} */
+
+@font-face {
+  font-family: 'IntegralCF';
+  src: url('/assets/fonts/Integral-CF/IntegralCF-Bold.woff') format('woff'),
+        url('/assets/fonts/Integral-CF/IntegralCF-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+:is(button, a):disabled {
+  cursor: not-allowed;
+}
+
+.hide-scrollbar{
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-container-touch {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: inherit;
+}
+
+@keyframes rotation {
+  0% {
+      transform: rotate(0deg);
+  }
+  100% {
+      transform: rotate(360deg);
+  }
+}

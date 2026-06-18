@@ -1,0 +1,119 @@
+<section class="w-full h-full flex-1 bg-surface overflow-hidden flex flex-col md:gap-y-6">
+  @if (bannerData.length > 1) {
+    <div class="h-1.5 flex gap-x-2 justify-center items-center max-xl:py-6 xl:py-8">
+      @for (banner of bannerData; track banner.title; let i = $index) {
+        <button
+          class="h-1.5 w-4 rounded-full transition-all"
+          [class.w-8]="activeBanner() === i"
+          [class.bg-primary]="activeBanner() === i"
+          [class.bg-secondary-text]="activeBanner() !== i"
+          (click)="goToSlide(i)"
+          aria-label="View banner "
+          +
+          i
+        ></button>
+      }
+    </div>
+  }
+
+  <div
+    class="w-dvw max-w-dvw overflow-hidden flex flex-1 items-end"
+    [ngClass]="
+      bannerData.length === 1 ? 'md:pt-[clamp(3rem,6dvh,7rem)] pt-[clamp(2rem,4dvh,5rem)]' : ''
+    "
+  >
+    <div
+      class="flex w-dvw max-w-dvw transition-all duration-700 ease-in-out"
+      [style.transform]="'translateX(-' + activeBanner() * 100 + 'dvw)'"
+    >
+      @for (banner of bannerData; track banner.title; let bannerIndex = $index) {
+        <div class="w-dvw shrink-0 overflow-hidden flex flex-1 flex-col justify-end">
+          <div class="w-full flex max-md:flex-col max-w-frame mx-auto overflow-hidden">
+            <div class="flex max-md:flex-col justify-center items-center">
+              <div
+                class="space-y-10 max-lg:space-y-8 max-ssm:space-y-6 md:pb-24 max-md:px-responsive-pad md:pl-responsive-pad"
+              >
+                <div class="flex flex-col gap-y-6 w-full">
+                  <h1
+                    class="uppercase text-[clamp(36px,4.7dvw,64px)] leading-[clamp(42px,4.7dvw,64px)] font-bold selection:bg-text selection:text-surface"
+                  >
+                    {{ banner.title }}
+                  </h1>
+                  <p class="text-secondary-text text-[clamp(14px,2dvw,18px)]">
+                    {{ banner.description }}
+                  </p>
+                  <a
+                    [routerLink]="banner.button.route"
+                    class="btn-filled--primary w-fit max-md:w-full"
+                  >
+                    {{ banner.button.label }}
+                  </a>
+                </div>
+
+                <!-- Stats -->
+                <div
+                  class="grid grid-cols-1 ssm:grid-cols-3 max-ssm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-5 max-xl:gap-4 max-md:gap-3"
+                >
+                  @for (stat of banner.stats; track stat.label; let i = $index) {
+                    <div
+                      class="border border-border rounded-xl p-4 max-xl:p-3 max-md:p-2 flex flex-col justify-center items-center text-center bg-bg/5 backdrop-blur-sm xl:last:col-span-1 last:md:col-span-2 last:ssm:col-span-1 last:col-span-2"
+                    >
+                      <!-- Value -->
+                      <span
+                        class="text-4xl max-md:text-3xl max-ssm:text-2xl max-vsm:text-xl font-bold"
+                      >
+                        <app-animate-counter [endValue]="stat.title" [duration]="4000" />+
+                      </span>
+
+                      <!-- Label -->
+                      <span class="text-secondary-text text-[clamp(14px,1.6dvw,16px)] leading-snug">
+                        {{ stat.label }}
+                      </span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div
+                class="flex justify-center w-full h-full md:max-h-full md:max-w-xl md:mt-12 xl:mt-0 z-0"
+              >
+                <div
+                  class="hidden md:flex flex-1 bg-cover bg-no-repeat bg-position-[center_bottom_-1.6rem] lg:bg-position-[center_top_-1rem] max-lg:mt-6"
+                  [style.background-image]="'url(' + banner.image + ')'"
+                ></div>
+
+                <img
+                  [src]="banner.image"
+                  class="md:hidden object-cover object-top w-full max-w-120 h-full max-h-112 min-h-84"
+                  [alt]="banner.title"
+                  [loading]="bannerIndex === 0 ? 'eager' : 'lazy'"
+                  fetchpriority="high"
+                  [decoding]="bannerIndex === 0 ? 'async' : 'auto'"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-primary text-bg">
+            <div
+              class="max-w-frame mx-auto py-10 max-lg:py-8 max-md:py-6 max-ssm:py-4 gap-x-8 gap-y-6 md:gap-x-12 md:gap-y-6 xl:gap-x-16 xl:gap-y-8 flex-wrap h-full flex justify-center items-center px-responsive-pad hide-scrollbar"
+            >
+              @for (brand of banner.brands; track brand.name) {
+                <a [routerLink]="brand.link" [queryParams]="brand.queryParams">
+                  <img
+                    [loading]="bannerIndex === 0 ? 'eager' : 'lazy'"
+                    fetchpriority="high"
+                    [decoding]="bannerIndex === 0 ? 'async' : 'auto'"
+                    [src]="brand.image"
+                    [alt]="brand.name"
+                    class="h-6 md:h-8 lg:h-10 xl:h-12 hover:scale-95 transition-all invert brightness-0"
+                  />
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

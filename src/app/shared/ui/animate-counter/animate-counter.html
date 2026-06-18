@@ -1,0 +1,25 @@
+<div class="flex gap-px">
+
+    @for (digit of digits(); track $index) {
+      <div class="h-12 max-md:h-10 w-6 max-md:w-5 max-ssm:w-4.5 overflow-hidden">
+        <div
+          class="flex flex-col
+                transition-transform
+                duration-1200
+                ease-[cubic-bezier(0.22,1,0.36,1)]
+                -translate-y-[calc(var(--digit)*48px)]
+                max-md:-translate-y-[calc(var(--digit)*40px)]"
+          [style.--digit]="digit"
+        >
+            @for (n of [0,1,2,3,4,5,6,7,8,9]; track $index) {
+              <span class="h-12 max-md:h-10 flex items-center justify-center
+                    font-bold"
+              >
+                  {{ n }}
+              </span>
+            }
+        </div>
+      </div>
+    }
+
+</div>

@@ -1,0 +1,122 @@
+<section class="relative">
+  <div class="absolute left-0 bottom-0 h-1/2 bg-surface-1 min-w-screen -z-10"></div>
+
+  <div class="px-responsive-pad">
+    <div
+      class="bg-primary max-w-frame mx-auto flex flex-col md:flex-row xl:grid xl:grid-cols-2 px-6 py-8 ssm:px-8 ssm:py-10 lg:px-10 lg:py-8 xl:px-14 rounded-3xl gap-x-4 gap-y-8 min-h-50 items-center justify-center"
+    >
+      <h2 class="flex-1 font-body tracking-wider text-accent text-[clamp(28px,3.5dvw,42px)]">
+        Stay up to date about our latest offers
+      </h2>
+      <form
+        [formGroup]="subscriptionEmail"
+        (submit)="subscriptionFormOnSubmit()"
+        class="group flex-1 flex flex-col w-full justify-center items-center gap-4 text-text"
+      >
+        @if ((showEmailError || isSubscriptionFormSubmitted) && email?.invalid) {
+          <div class="text-danger text-sm">
+            @if (email?.errors?.['required']) {
+              <span>Email is required</span>
+            }
+
+            @if (email?.errors?.['email']) {
+              <span>Enter a valid email address</span>
+            }
+          </div>
+        }
+        <div class="w-full relative flex md:min-w-70 md:max-w-100">
+          <div
+            class="absolute top-0 left-0 h-full flex items-center pl-4 ssm:pl-5 text-text/60 group-focus-within:text-text/80 transition-colors"
+          >
+            <svg
+              class="size-5 ssm:size-6"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+              />
+            </svg>
+          </div>
+
+          <input
+            class="bg-accent rounded-full pl-10 ssm:pl-14 py-3 pr-5 md:py-4 md:pr-6 w-full focus:outline-0 placeholder:text-text/60 group-focus-within:placeholder:text-text/70"
+            placeholder="Enter your email address"
+            type="email"
+            name="email"
+            formControlName="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="bg-accent hover:bg-accent/95 disabled:bg-accent/90 disabled:cursor-not-allowed transition-colors rounded-full py-3 px-5 md:py-4 md:px-6 font-semibold tracking-wide w-full md:min-w-70 md:max-w-100"
+        >
+          Subscribe to Newsletter
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface-1 px-responsive-pad overflow-visible">
+  <footer class="max-w-frame mx-auto flex flex-col">
+    <div class="grid gap-x-8 gap-y-6 lg:grid-cols-10 w-full pt-16 pb-10">
+      <div class="flex flex-col gap-y-4 lg:col-span-3">
+        <img
+          src="assets/SHOP.CO.svg"
+          alt="Website Logo: SHOP.CO"
+          class="min-w-20 w-[clamp(96px,12dvw,140px)]"
+        />
+        <p class="inline text-secondary-text text-sm md:text-base">
+          We have clothes that suits your style and which you’re proud to wear. From women to men.
+        </p>
+        <nav class="flex gap-x-2">
+          @for (media of social; track media.title) {
+            <a
+              [innerHTML]="media.logo"
+              [href]="media.link"
+              [ariaLabel]="media.title"
+              class="bg-accent text-text border-border border p-2 rounded-full hover:bg-text hover:text-accent transition-colors"
+            >
+            </a>
+          }
+        </nav>
+      </div>
+
+      <div
+        class="grid grid-cols-2 md:grid-cols-4 gap-x-2 gap-y-6 justify-between w-full lg:col-span-7"
+      >
+        @for (group of data; track group.title) {
+          <div class="flex flex-col gap-y-3">
+            <p class="font-body uppercase font-semibold tracking-widest">{{ group.title }}</p>
+
+            <div class="flex flex-col gap-y-2 text-secondary-text text-sm md:text-base">
+              @for (link of group.links; track link.label) {
+                <a [routerLink]="link.link" class="hover:text-text/90 transition-colors">
+                  {{ link.label }}
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <hr class="border-border w-full" />
+
+    <p class="py-6 text-sm md:text-base">
+      Shop.co © Made by
+      <a href="https://github.com/Harsha0431" target="_blank" class="font-semibold"
+        >Harsha Polamarasetty</a
+      >
+    </p>
+  </footer>
+</section>

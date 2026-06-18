@@ -1,0 +1,9 @@
+@if (products().docs.length === 0) {
+  <p>No products found.</p>
+} @else {
+  <div class="grid grid-flow-row grid-cols-2 ssm:grid-cols-3 gap-x-5 gap-y-8">
+    @for (product of products().docs; track product.id; let i = $index) {
+      <app-product-card [data]="product" imageLoading="auto" />
+    }
+  </div>
+}

@@ -1,0 +1,42 @@
+<nav
+  class="breadcrumb text-sm text-text-muted w-full flex gap-x-3 items-center flex-nowrap text-nowrap overflow-x-auto hide-scrollbar"
+  aria-label="breadcrumb"
+>
+  <a routerLink="/" class="hover:underline hover:text-text/80 transition-colors"> Home </a>
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke-width="1.5"
+    stroke="currentColor"
+    class="size-3"
+  >
+    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+  </svg>
+
+  @for (item of items(); track $index; let last = $last) {
+    @if (!last && item.url) {
+      <a [routerLink]="[item.url, { ...item.params }]" [queryParams]="item.queryParams" class="hover:underline hover:text-text transition-colors">
+        {{ item.label }}
+      </a>
+    } @else {
+      <span class="text-text">
+        {{ item.label }}
+      </span>
+    }
+
+    @if (!last) {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-3"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+      </svg>
+    }
+  }
+</nav>

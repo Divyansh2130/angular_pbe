@@ -1,0 +1,45 @@
+<div class="max-w-frame px-responsive-pad mx-auto">
+  <hr class="h-0.5 w-full border-t-border mb-5 md:mb-6" />
+  <app-breadcrumb-navigation [items]="breadcrumbItems()" />
+
+  <div class="mt-5 md:mt-6 flex md:gap-5 mb-12 md:mb-16 xl:mb-20">
+    @let state = this.fetchData | async;
+
+    @if (!state?.loading && !state?.error && state?.data?.products?.totalDocs !== 0) {
+      <app-filters
+        [filters]="filters()"
+        [selectedFiltersFromUrl]="selectedFilters"
+        (filtersSubmit)="onFiltersSubmit($event)"
+        [class.hidden]="filters().length === 0"
+        [disableFilters]="disableFilters()"
+      />
+    }
+
+    <section class="flex-1 min-h-fit flex flex-col gap-y-4">
+      @if (state?.loading) {
+        <loader-spinner size="md" />
+      } @else if (state?.error) {
+        <span class="text-sm font-semibold text-danger-text">{{ state?.error }}</span>
+      } @else {
+        <app-product-grid-header
+          [containerTitle]="containerTitle()"
+          [totalProducts]="productsList().totalDocs"
+          [page]="productsList().page"
+          [pageSize]="params().query.limit ?? defaultParameters.query.limit"
+          [sortBy]="sortBy()"
+          [onSortByChange]="onSortByChange"
+        />
+
+        <app-product-grid [products]="productsList()" />
+
+        @if (productsList().totalDocs > 0) {
+          <app-product-grid-navigation
+            [page]="productsList().page"
+            [totalPages]="productsList().totalPages"
+            (pageChange)="onPageChange($event)"
+          />
+        }
+      }
+    </section>
+  </div>
+</div>

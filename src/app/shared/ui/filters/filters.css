@@ -1,0 +1,47 @@
+input[type='range'] {
+  top: -3px;
+}
+
+/* WEBKIT (Chrome, Edge, Safari) */
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: black;
+  cursor: pointer;
+  pointer-events: auto;
+
+  margin-top: 0px;
+  box-shadow: 0 0 0 2px white;
+}
+
+/* FIREFOX */
+input[type='range']::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: black;
+  cursor: pointer;
+
+  box-shadow: 0 0 0 2px white;
+}
+
+/* TRACK */
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+
+input[type='range']::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(0.9);
+}
+
+input[type='range']::-moz-range-thumb:hover {
+  transform: scale(0.9);
+}

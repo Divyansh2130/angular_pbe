@@ -1,0 +1,68 @@
+<div class="flex-1 max-w-frame mx-auto px-responsive-pad w-full py-8 md:py-12">
+  <!-- Hero -->
+  <section
+    class="relative overflow-hidden rounded-3xl bg-primary text-bg px-6 sm:px-8 md:px-12 py-8 md:py-10"
+  >
+    <div class="flex justify-between gap-x-2 flex-1">
+      <div class="">
+        <p class="text-xs font-semibold tracking-[0.25em] text-bg/50 uppercase">My Account</p>
+
+        <h1
+          class="mt-4 font-heading font-bold leading-[1.05] tracking-wide text-[clamp(28px,6dvw,72px)] line-clamp-2 break-all"
+        >
+          {{ user().firstName }}<br />{{ user().lastName }}
+        </h1>
+
+        <p class="mt-4 text-sm md:text-base text-bg/55 break-all">{{ user().email }}</p>
+      </div>
+
+      <div class="hidden sm:flex items-end justify-center">
+        <div
+          class="flex justify-center items-center size-28 md:size-40 rounded-2xl bg-bg/5"
+          aria-hidden="true"
+        >
+          <span
+            class="font-heading font-bold uppercase tracking-wide text-bg/15 text-[clamp(42px,5dvw,72px)]"
+          >
+            {{ user().firstName[0] }}{{ user().lastName[0] }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 pt-6 border-t border-bg/15 flex flex-wrap md:items-center justify-between gap-4 flex-col md:flex-row"
+    >
+      <nav class="flex items-center gap-x-6 md:gap-x-8 text-sm order-2 md:order-1">
+        @for (link of profileNavigationLinks; track link.label) {
+          <a
+            [routerLink]="link.path"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLinkActive="font-bold text-bg!"
+            class="text-bg/50 tracking-wide"
+            >{{ link.label }}</a
+          >
+        }
+      </nav>
+
+      @if (signoutUser$ | async; as state) {
+        <div class="order-1 md:order-2 flex justify-end">
+          <button
+            type="button"
+            (click)="handleUserSignOut()"
+            [disabled]="state.loading"
+            class="text-xs font-semibold tracking-wide uppercase border border-bg/30 rounded-full px-5 py-2 hover:bg-bg/10 transition-colors w-31 flex items-center justify-center"
+          >
+            @if (state.loading) {
+              <loader-spinner size="xs" />
+            } @else {
+              Sign Out
+            }
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <router-outlet />
+</div>
